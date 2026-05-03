@@ -1,0 +1,15 @@
+//For RabbitMQ
+  1. Exchange Types
+  Direct Exchange  → message goes to ONE specific queue (payment failure → admin)
+  Topic Exchange   → message goes to queues matching a pattern (what you're using)
+  Fanout Exchange  → message goes to ALL queues
+  2. Producer vs Consumer
+  Producer = sends messages (Booking Service)
+  Consumer = receives messages (Notification Service)
+  3. How Your Assignment Uses It
+  Booking confirmed → Booking Service sends to booking.exchange
+                   → notification.customer key → customer.notifications queue
+                   → notification.provider key → provider.notifications queue
+                   → Notification Service reads both queues
+                   → saves to DB
+                   → customer/provider can GET /notifications/{userId}

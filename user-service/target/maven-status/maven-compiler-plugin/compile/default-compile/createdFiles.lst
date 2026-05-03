@@ -1,0 +1,6 @@
+com\marketplace\user\AppConfig.class
+com\marketplace\user\beans\UserStatelessBean.class
+com\marketplace\user\beans\CategorySingletonBean.class
+com\marketplace\user\rest\UserResource.class
+com\marketplace\user\model\User.class
+com\marketplace\user\rest\CategoryResource.class
