@@ -21,10 +21,15 @@ public class UserStatelessBean {
 
     public User login(String username, String password){
         try{
-            return em.createQuery("SELECT u from User where u.username= :username AND u.password= :password",
-                    User.class).setParameter("username", username)
-                    .setParameter("password",password).getSingleResult();
+            return em.createQuery(
+                            "SELECT u FROM User u WHERE u.username = :username AND u.password = :password",
+                            User.class
+                    )
+                    .setParameter("username", username)
+                    .setParameter("password", password)
+                    .getSingleResult();
         } catch (Exception e) {
+            e.printStackTrace();
             return null;
         }
     }

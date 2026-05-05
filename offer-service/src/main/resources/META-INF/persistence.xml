@@ -1,12 +1,24 @@
-<persistence-unit name="offerPU" transaction-type="RESOURCE_LOCAL">
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd"
+             version="2.2">
 
-    <!-- No WildFly datasource — connects directly using these credentials -->
-    <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
-    <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/offer_db"/>
-    <property name="jakarta.persistence.jdbc.user" value="postgres"/>
-    <property name="jakarta.persistence.jdbc.password" value="admin"/>
-    <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
-    <property name="hibernate.hbm2ddl.auto" value="update"/>
-    <property name="hibernate.show_sql" value="true"/>
+    <persistence-unit name="offerPU" transaction-type="RESOURCE_LOCAL">
 
-</persistence-unit>
+        <class>com.marketplace.offer.model.ServiceOffer</class>
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/offer_db"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="admin"/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+        </properties>
+
+    </persistence-unit>
+</persistence>
