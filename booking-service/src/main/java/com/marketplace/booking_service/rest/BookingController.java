@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/bookings")
-public class BookingController {
+public class  BookingController {
 
     @Autowired
     private BookingService bookingService;
