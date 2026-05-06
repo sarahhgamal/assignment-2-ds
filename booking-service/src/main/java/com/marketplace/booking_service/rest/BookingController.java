@@ -28,7 +28,7 @@ public class  BookingController {
 
 
     @GetMapping("/customer/{id}") // customer booking history
-    public ResponseEntity<List<Booking>> getByCustomer(@PathParam("id") Long id) {
+    public ResponseEntity<List<Booking>> getByCustomer(@PathVariable Long id) {
         return ResponseEntity.ok(bookingService.getByCustomer(id));
     }
 
